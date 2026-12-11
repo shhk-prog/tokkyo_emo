@@ -1,0 +1,62 @@
+{
+  "stage": "V0-b",
+  "created_by": "v2/scripts/patent_simple/stageV0_build_extdial.py",
+  "timestamp_jst": "2026-12-12T03:48:31+09:00",
+  "timestamp_utc": "2026-12-11T18:48:31+00:00",
+  "run_id": "stageV0b_20261212_extdial_120",
+  "seed": 20261210,
+  "qc_mode": "sieve_human_review_v2_2",
+  "goal_check_prompt_version": "v2.2_stage_by_stage",
+  "goal_check_prompt_sha256": "82633f67ef3957da7acc5121b81a8e7e781c19cd677f41f13ba3d2749d19e4d6",
+  "user_sim_meta": {
+    "user_sim_alias": "gemma4_31b",
+    "user_sim_model_id": "google/gemma-4-31B-it",
+    "user_sim_hf_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "user_sim_max_model_len": 8192,
+    "reference_model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "reference_hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "vllm_version": "0.35.0",
+    "quantization": "none (bf16)",
+    "n_target_convs": 120,
+    "conv_batch_size": 10,
+    "elapsed_sec": 2067.66,
+    "gpu_info": {
+      "hostname": "iag-03",
+      "cuda_visible_devices": "0",
+      "slurm_job_id": "132188",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA H100 NVL",
+          "total_gb": 93.09,
+          "free_gb": 91.35
+        }
+      ]
+    },
+    "dry_run": false,
+    "timestamp_utc": "2026-12-11T18:43:14.427617+00:00"
+  },
+  "n_convs": 120,
+  "n_goal_1": 113,
+  "n_goal_0_or_fail": 7,
+  "n_ooc_convs": 0,
+  "n_dup_convs": 1,
+  "n_sieve_review_convs": 20,
+  "provisional_split_counts": {
+    "eval": 84,
+    "cal": 36
+  },
+  "provisional_split_sha256": "04a210ade64470e32be18e9df9a76f20a0035dabcb698b1001770d71c425e823",
+  "random5_conv_ids": [
+    "ext_T3_19",
+    "ext_T4_10",
+    "ext_T4_12",
+    "ext_T5_03",
+    "ext_T6_15"
+  ],
+  "sieve_review_xlsx": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/results/patent_simple/stageV0b_20261212_extdial_120/derived/v0b_sieve_review_ja.xlsx",
+  "sieve_review_xlsx_sha256": "b92a0a314f627498a41ba7f4d3340c937ac92eabe35487a1f8b38336e906c785",
+  "random5_transcripts_md": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/results/patent_simple/stageV0b_20261212_extdial_120/derived/random5_transcripts.md",
+  "extdial_candidate_120_jsonl": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/data/processed/patent_simple/stageV_v1/extdial_candidate_120.jsonl",
+  "extdial_candidate_120_sha256": "1dbd6115c1cdfa74c3b76526bd8bd32740ec5f81d886cd086f00126c35be8873"
+}

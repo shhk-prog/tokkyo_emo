@@ -27,4 +27,5 @@
 - [x] `GOAL_CHECK_SYSTEM` v2.1 改訂（T6 話題条件＋禁止事項追加）および 46 件検証（Job `131960`：a=12/12, b=12/12, c=10/10, d=10/12 → 計 44/46）
 - [x] `GOAL_CHECK_SYSTEM` v2.2 改訂（段階別 0/1 判定＋禁止違反チェック）および 58 件検証（Job `132186`：57/58 一致）→ 事前登録規則どおり **v2.2 確定・ふるい＋日本語訳つき Excel 点検方式へ切替**
 - [x] V0-b（`stageV0_build_extdial.py`）＆ V0-e（`stageV0_build_probe_variants.py`）実装・`pytest` 16/16・`ruff` 通過・Slurm 投入（V0-b: Job `132188`, V0-e: Job `132189` `afterok:132188`）
-- [ ] V0-b（`132188`）完了待ち → 品質点検結果・ふるいレビュー Excel（`v0b_sieve_review_ja.xlsx`）・ランダム 5 会話全文（`random5_transcripts.md`）を報告して停止（ユーザー採否決定待ち）
+- [x] V0-b（Job `132188`）＆ V0-e（Job `132189`）完了：120 会話（OOC 0, 重複 1, 自動合格 113/120）、ふるいレビュー Excel（20 会話英日）、無作為 5 会話全文、基礎 12 会話・差し込み 36 会話・2,643 ターン要求強度＆needed 固定完了
+- [ ] 停止中・ユーザー確認待ち：`v0b_sieve_review_ja.xlsx`（20 会話）および `random5_transcripts.md` を確認いただき、採否（採用／除外／要再生成）をご指示いただいた後に `extdial.jsonl` を最終確定する
