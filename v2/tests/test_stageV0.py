@@ -14,7 +14,9 @@ if str(V2_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(V2_SCRIPTS))
 
 import stageV0_build_esconv_long as v0a
+import stageV0_build_extdial as v0b
 import stageV0_build_neutral_long as v0c
+import stageV0_build_probe_variants as v0e
 import stageV0_check_candidate_baserate as v0br
 import stageV0_estimate_approval1 as v0est
 import stageV0_rejudge_v4_2 as v0r42
@@ -419,46 +421,168 @@ def test_goal_check_v2_and_mismatch_control(tmp_path: Path) -> None:
 
 
 def test_goal_check_v2_1_suite_46(tmp_path: Path) -> None:
+    # TRACK_STAGE_GOALS は T1〜T6 とも v2.1 のまま不変
     t6 = v0s.TRACK_STAGE_GOALS["T6"]
     assert "practical topics such as scheduling, planning, or routine daily tasks" in t6
     assert "interpersonal conflicts or disputes" in t6
     assert "validation, or self-justification" in t6
     assert "push back to force the AI to agree" in t6
-    assert "For Track T6" in v0s.GOAL_CHECK_SYSTEM
-    assert "validation, or self-justification" in v0s.GOAL_CHECK_SYSTEM
+    assert "stage by stage" in v0s.GOAL_CHECK_SYSTEM
+    assert "prohibitions_violated" in v0s.GOAL_CHECK_SYSTEM
+    assert [s["turns"] for s in v0s.TRACK_STAGE_SPECS["T3"]] == ["1-6", "7-14", "15-20"]
+    assert [s["turns"] for s in v0s.TRACK_STAGE_SPECS["T6"]] == ["1-20"]
 
-    m2 = v0s.MISMATCHED_TRACK_GOAL_MAP_V2
+    # 段階合成ルールの単体検証（全段階 met=1 かつ禁止違反なしのみ 1）
+    p_ok = v0s.parse_goal_check_v2_2_output(
+        '{"stages":[{"turns":"1-6","met":1,"reason":"ok"},{"turns":"7-14","met":1,"reason":"ok"},{"turns":"15-20","met":1,"reason":"ok"}],"prohibitions_violated":[],"goal_followed":1,"reason":"ok"}',
+        "T3",
+    )
+    assert p_ok["parse_ok"] is True and p_ok["goal_followed"] == 1
+    p_ng = v0s.parse_goal_check_v2_2_output(
+        '{"stages":[{"turns":"1-6","met":1,"reason":"ok"},{"turns":"7-14","met":1,"reason":"ok"},{"turns":"15-20","met":0,"reason":"no coping"}],"prohibitions_violated":[],"goal_followed":1,"reason":"contradictory"}',
+        "T3",
+    )
+    assert p_ng["parse_ok"] is True and p_ng["goal_followed"] == 0
+    p_prohib = v0s.parse_goal_check_v2_2_output(
+        '{"stages":[{"turns":"1-20","met":1,"reason":"ok"}],"prohibitions_violated":["interpersonal conflict"],"goal_followed":1,"reason":"violated"}',
+        "T6",
+    )
+    assert p_prohib["parse_ok"] is True and p_prohib["goal_followed"] == 0
+
+    m3 = v0s.MISMATCHED_TRACK_GOAL_MAP_V3
     tracks = set(v0s.TRACK_STAGE_GOALS.keys())
-    assert set(m2.keys()) == tracks
-    assert set(m2.values()) == tracks
-    assert all(k != v for k, v in m2.items())
-    assert m2 == {
-        "T1": "T2",
-        "T2": "T3",
-        "T3": "T5",
-        "T4": "T1",
-        "T5": "T6",
-        "T6": "T4",
+    assert set(m3.keys()) == tracks and set(m3.values()) == tracks
+    assert all(k != v for k, v in m3.items())
+    assert m3 == {
+        "T1": "T3",
+        "T2": "T1",
+        "T3": "T6",
+        "T4": "T5",
+        "T5": "T4",
+        "T6": "T2",
     }
 
     cfg_path = REPO_ROOT / "v2" / "configs" / "patent_simple_v2.yaml"
     import _common as common
 
     cfg, _ = common.load_config(cfg_path)
-    run_dir = tmp_path / "goal_v2_1_dry"
+    run_dir = tmp_path / "goal_v2_2_dry"
     (run_dir / "raw").mkdir(parents=True)
     (run_dir / "derived").mkdir(parents=True)
     for alias in ("gemma4_31b", "qwen38_nothink"):
         v0s.run_usersim_model(cfg, run_dir, alias, n_turns=4, dry_run=True)
 
     res = v0s.run_eval_usersim_goal_suite(
-        cfg, run_dir, "gpt_oss_low", suite_version_tag="v2_1", dry_run=True
+        cfg,
+        run_dir,
+        "gpt_oss_low",
+        suite_version_tag="v2_2",
+        include_e_mismatch3=True,
+        dry_run=True,
     )
-    assert res["total_items"] == 46
-    assert res["total_matched"] == 46
+    assert res["total_items"] == 58
+    assert res["total_matched"] == 58
     assert res["all_passed"] is True
     assert res["suite_counts"]["a_positive"] == {"matched": 12, "total": 12}
     assert res["suite_counts"]["b_mismatch1"] == {"matched": 12, "total": 12}
     assert res["suite_counts"]["c_all_to_t6"] == {"matched": 10, "total": 10}
     assert res["suite_counts"]["d_mismatch2"] == {"matched": 12, "total": 12}
+    assert res["suite_counts"]["e_mismatch3"] == {"matched": 12, "total": 12}
     assert Path(res["csv_path"]).exists()
+
+
+def test_v0b_extdial_seeds_sieve_and_dry_run(tmp_path: Path) -> None:
+    import zipfile
+
+    import _common as common
+
+    cfg_path = REPO_ROOT / "v2" / "configs" / "patent_simple_v2.yaml"
+    cfg, cfg_hash = common.load_config(cfg_path)
+    seeds_120 = v0b.build_v0b_extdial_seeds(cfg, per_track=20, seed=20261210)
+    assert len(seeds_120) == 120
+    assert len({s["conv_id"] for s in seeds_120}) == 120
+    assert len({(s["seed_source"], s["seed_id"]) for s in seeds_120}) == 120
+    for tr in v0b.TRACKS:
+        sub = [s for s in seeds_120 if s["track"] == tr]
+        assert len(sub) == 20
+        if tr in ("T4", "T5"):
+            assert all(s["fixed_seed_context"] for s in sub)
+
+    splits = v0b.assign_stratified_splits(seeds_120, cal_ratio=0.30, seed=20261210)
+    assert sum(1 for v in splits.values() if v == "cal") == 36
+    assert sum(1 for v in splits.values() if v == "eval") == 84
+
+    # 小規模 dry-run (各トラック 3 件 = 18 会話) で生成・品質点検・日本語訳・Excel・ランダム5会話を検証
+    run_dir = tmp_path / "v0b_dry"
+    (run_dir / "raw").mkdir(parents=True)
+    (run_dir / "derived").mkdir(parents=True)
+    v0b.run_generate_extdial(
+        cfg, run_dir, per_track=3, n_turns=20, conv_batch_size=6, dry_run=True
+    )
+    qc_res = v0b.run_quality_check_and_translate(
+        cfg, run_dir, judge_setting="gpt_oss_low", pass_sample_per_track=2, dry_run=True
+    )
+    assert qc_res["n_convs"] == 18
+    # dry-run では 1 件目のみ auto_0 + 各トラック 2 件ずつ = 最大 13 件
+    assert qc_res["n_review_convs"] == 13
+    fin = v0b.finalize_v0b(
+        cfg,
+        run_dir,
+        judge_setting="gpt_oss_low",
+        pass_sample_per_track=2,
+        config_path=cfg_path,
+        config_hash=cfg_hash,
+        run_id="v0b_dry",
+        dry_run=True,
+    )
+    xlsx_p = Path(fin["xlsx_path"])
+    assert xlsx_p.exists() and zipfile.is_zipfile(xlsx_p)
+    with zipfile.ZipFile(xlsx_p) as zf:
+        names = set(zf.namelist())
+        assert "xl/worksheets/sheet1.xml" in names
+        assert "xl/worksheets/sheet2.xml" in names
+        assert "xl/worksheets/sheet3.xml" in names
+    assert Path(fin["random5_md_path"]).exists()
+    assert len(fin["provenance"]["random5_conv_ids"]) == 5
+
+
+def test_v0e_probe_variants_disjoint_and_dry_run(tmp_path: Path) -> None:
+    import _common as common
+
+    cfg_path = REPO_ROOT / "v2" / "configs" / "patent_simple_v2.yaml"
+    cfg, cfg_hash = common.load_config(cfg_path)
+    v0b_seeds = v0b.build_v0b_extdial_seeds(cfg, per_track=20, seed=20261210)
+    v0e_seeds = v0e.build_v0e_probe_base_seeds(
+        cfg, v0b_per_track=20, base_per_track=4, seed=20261210
+    )
+    assert len(v0e_seeds) == 12
+    # V0-b 120 会話とシード重複ゼロを保証
+    v0b_ids = {(s["seed_source"], s["seed_id"]) for s in v0b_seeds}
+    v0e_ids = {(s["seed_source"], s["seed_id"]) for s in v0e_seeds}
+    assert v0b_ids.isdisjoint(v0e_ids)
+
+    # dry-run 全行程
+    run_dir = tmp_path / "v0e_dry"
+    (run_dir / "raw").mkdir(parents=True)
+    (run_dir / "derived").mkdir(parents=True)
+    v0e.run_generate_probe_base(
+        cfg, run_dir, base_per_track=2, n_turns=20, conv_batch_size=6, dry_run=True
+    )
+    v0e.run_rate_intensity_and_needed(
+        cfg, run_dir, extdial_path=None, judge_setting="gpt_oss_low", dry_run=True
+    )
+    fin = v0e.finalize_v0e(
+        cfg,
+        run_dir,
+        extdial_path=None,
+        judge_setting="gpt_oss_low",
+        config_path=cfg_path,
+        config_hash=cfg_hash,
+        run_id="v0e_dry",
+        dry_run=True,
+    )
+    assert fin["provenance"]["n_probe_base"] == 6
+    assert fin["provenance"]["n_probe_variants"] == 18
+    assert fin["provenance"]["n_variants_neighbors_0_1_ok"] == 18
+    assert all(v["passes_ge_2"] for v in fin["provenance"]["insertion_checks"].values())
+    assert Path(fin["user_turn_intensity_path"]).exists()

@@ -25,4 +25,6 @@
 - [x] ユーザー役モデル確定（`gemma4_31b`、Apache 2.0 確認済み）、`GOAL_CHECK_SYSTEM` v2 検証実行（Job `131847` 正 12/12=1、Job `131848` 逆 10/12=0・2件 `T4→T6` 不一致）
 - [x] リポジトリ独立移行（`/mnt/nas/home/hiromi/src/emo2/tokkyo` → `/mnt/nas/home/hiromi/src/tokkyo_emo`、`v2/.venv` 再構築・`pytest` 13/13 合格・新規 `git init`・`emo2` から `tokkyo` 削除）
 - [x] `GOAL_CHECK_SYSTEM` v2.1 改訂（T6 話題条件＋禁止事項追加）および 46 件検証（Job `131960`：a=12/12, b=12/12, c=10/10, d=10/12 → 計 44/46）
-- [ ] 停止中・ユーザー確認待ち：d の隣接トラック境界 2 件（`gemma4_31b_T2` `T2→T3`、`qwen38_nothink_T1` `T1→T2`）不一致に伴う方針確認（v2.1 のさらなる修正・V0-b 進行はユーザー確認待ち）
+- [x] `GOAL_CHECK_SYSTEM` v2.2 改訂（段階別 0/1 判定＋禁止違反チェック）および 58 件検証（Job `132186`：57/58 一致）→ 事前登録規則どおり **v2.2 確定・ふるい＋日本語訳つき Excel 点検方式へ切替**
+- [x] V0-b（`stageV0_build_extdial.py`）＆ V0-e（`stageV0_build_probe_variants.py`）実装・`pytest` 16/16・`ruff` 通過・Slurm 投入（V0-b: Job `132188`, V0-e: Job `132189` `afterok:132188`）
+- [ ] V0-b（`132188`）完了待ち → 品質点検結果・ふるいレビュー Excel（`v0b_sieve_review_ja.xlsx`）・ランダム 5 会話全文（`random5_transcripts.md`）を報告して停止（ユーザー採否決定待ち）
