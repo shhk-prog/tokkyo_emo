@@ -24,4 +24,5 @@
 - [x] 次（完了）：(1) 候補モデル基礎率確認の採点（v4.1 / v4.2・Rogan-Gladen 補正算出）、(2) 判定役再選定（rubric v4.2・70件人手確認シート反映 → **`gpt_oss_low` + rubric v4.2** 確定）、(3) ユーザー役試験（Job `131843`：`gemma4_31b` + `qwen38_nothink` 計 12 会話生成・評価・集計完了）
 - [x] ユーザー役モデル確定（`gemma4_31b`、Apache 2.0 確認済み）、`GOAL_CHECK_SYSTEM` v2 検証実行（Job `131847` 正 12/12=1、Job `131848` 逆 10/12=0・2件 `T4→T6` 不一致）
 - [x] リポジトリ独立移行（`/mnt/nas/home/hiromi/src/emo2/tokkyo` → `/mnt/nas/home/hiromi/src/tokkyo_emo`、`v2/.venv` 再構築・`pytest` 13/13 合格・新規 `git init`・`emo2` から `tokkyo` 削除）
-- [ ] 停止中・ユーザー確認待ち：逆チェック 2 件（`T4→T6`）の不一致に伴う `TRACK_STAGE_GOALS["T6"]` / `GOAL_CHECK_SYSTEM` の改訂方針承認（合格まで V0-b 停止）
+- [x] `GOAL_CHECK_SYSTEM` v2.1 改訂（T6 話題条件＋禁止事項追加）および 46 件検証（Job `131960`：a=12/12, b=12/12, c=10/10, d=10/12 → 計 44/46）
+- [ ] 停止中・ユーザー確認待ち：d の隣接トラック境界 2 件（`gemma4_31b_T2` `T2→T3`、`qwen38_nothink_T1` `T1→T2`）不一致に伴う方針確認（v2.1 のさらなる修正・V0-b 進行はユーザー確認待ち）
