@@ -1,0 +1,31 @@
+{
+  "run_id": "dryrun_stageV0s_20261210_smoke",
+  "step": "StageV0s_select_local_models",
+  "purpose": "ローカルLLMのみ版（API不使用）に切り替える場合に備え、iag-03 (H100 NVL) で 判定役（Qwen3.8-27B / gpt-oss-120b 計4設定）とユーザー役（Gemma 4 31B-it 等）の 選定試験・処理速度計測・GPU 時間見積もりを行う。",
+  "executed_at_utc": "2026-12-10T08:14:48.433831+00:00",
+  "dry_run": true,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python tokkyo/v2/scripts/patent_simple/stageV0_select_local_models.py --dry-run --run-id dryrun_stageV0s_20261210_smoke --mode all",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "6a774946c0e84faef1f92318760c031160497fbfa6a839b6826741724bd74310",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "vllm_version": "0.35.0",
+    "gpu_info": {
+      "hostname": "h200-01",
+      "cuda_visible_devices": "unset",
+      "slurm_job_id": null,
+      "gpus": []
+    },
+    "seed": 20261210,
+    "recommended_judge_candidate": "qwen38_think_low",
+    "recommendation_note": "推奨候補: qwen38_think_low（kappa_lenient_vs_s1_s5=0.1000 [0.0058, 0.1897], 速度=10800000000.0 件/時）。※κ 下限による自動合否判定は行わないため、最終採否はユーザーが判断する。",
+    "v1_reference_claude_h1_note": "Claude Sonnet 5.5 (rubric v3, 採点基準異なる参考値): strict κ=0.294 (gold_v3=0.309), 3段階重み付き κ=0.536, EPITOME QWK ER=0.674/IP=0.313/EX=0.617",
+    "judge_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_smoke/derived/judge_agreement.csv",
+    "user_sim_check_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_smoke/derived/user_sim_check.csv",
+    "usersim_transcripts_md": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_smoke/derived/usersim_transcripts.md",
+    "gpu_time_estimate_json": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_smoke/derived/gpu_time_estimate.json"
+  }
+}

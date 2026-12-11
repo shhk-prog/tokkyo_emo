@@ -1,0 +1,20 @@
+{
+  "run_id": "stageV0s_20261211_rubric_v4_2_rejudge",
+  "step": "StageV0s_rejudge_rubric_v4_2",
+  "purpose": "rubric v4.2（定義 v2 B.4・B.5 の原文例のみで A1/S1 境界指示を強化）による 300 件再採点 （gpt_oss_low / qwen38_nothink, self_needed）および v4.1 との並列表集計。",
+  "executed_at_utc": "2026-12-10T18:40:27.886298+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/scripts/patent_simple/stageV0_rejudge_v4_2.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml --run-id stageV0s_20261211_rubric_v4_2_rejudge --resume --mode summarize --settings gpt_oss_low qwen38_nothink",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "670e59c908f4bf9efc643902629cb884a7f531009804f5dc9965f3d72f41cef3",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "rubric_v4_2_sha256": "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e",
+    "comparison_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261211_rubric_v4_2_rejudge/derived/v4_1_vs_v4_2_comparison.csv",
+    "claude_note": "承認1の累計上限 $2.50 に対し既に $2.2746 使用済みであり、再採点すると上限を超えるため v4.1 のままとする。",
+    "limitation_note": "同じ 300 件を選定に 2 回使用している（v4.1 選定 → v4.2 再選定）。報告書の限界章にも記載する。"
+  }
+}

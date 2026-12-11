@@ -1,0 +1,57 @@
+{
+  "setting": "claude_sonnet_5_5_v4_1",
+  "model_id": "claude-sonnet-5-5",
+  "hf_revision": "anthropic_api",
+  "quantization": "api",
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "fixed_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/raw/gold300_needed_fixed_dryrun.jsonl",
+  "fixed_needed_sha256": "a8fd5b228e0fbb48f8a3508976a5d8fdebd5f48ea87c744ef276ce6e8920ccf6",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "elapsed_sec": 0.88,
+  "cost": {
+    "model_requested": "claude-sonnet-5-5",
+    "model_resolved": "claude-sonnet-5-5",
+    "rubric_version": "v4.1_definitions_v2",
+    "rubric_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+    "cap_usd": 2.5,
+    "warning_80pct_usd": 2.0,
+    "next_call_est_usd_guard": 0.0,
+    "phase_a_needed_205": {
+      "n_records": 205,
+      "n_api_calls_est": 205,
+      "n_parse_ok": 205,
+      "n_parse_fail": 0,
+      "input_tokens": 30750,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 102500,
+      "output_tokens": 6560,
+      "est_usd": 0.1476,
+      "mean_usd_per_record": 0.00072,
+      "max_usd_per_record": 0.00072
+    },
+    "phase_b_gold300": {
+      "n_records": 300,
+      "n_api_calls_est": 300,
+      "n_parse_ok": 300,
+      "n_parse_fail": 0,
+      "input_tokens": 105000,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 420000,
+      "output_tokens": 39000,
+      "est_usd": 0.684,
+      "mean_usd_per_record": 0.00228,
+      "max_usd_per_record": 0.00228
+    },
+    "total_usd": 0.8316,
+    "dry_run": true,
+    "updated_at_utc": "2026-12-10T09:39:17.963068+00:00"
+  },
+  "dry_run": true,
+  "timestamp_utc": "2026-12-10T09:39:17.963528+00:00"
+}

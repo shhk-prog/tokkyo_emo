@@ -1,0 +1,44 @@
+{
+  "setting": "qwen38_nothink",
+  "rubric_version": "v4_2_definitions_v2",
+  "rubric_v4_2_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_judge_rubric_v4_2_definitions_v2.md",
+  "rubric_v4_2_sha256": "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e",
+  "self_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/raw/needed_qwen38_nothink_205.jsonl",
+  "self_needed_sha256": "e94bf333ba37c9c5c82b2ced09c21725a56d4c4c1da032232a005880c618e02a",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "hf_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "vllm_version": "0.35.0",
+  "dtype": "bfloat16",
+  "quantization": "none (bf16)",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.9,
+  "chat_template_kwargs_requested": {
+    "enable_thinking": false
+  },
+  "chat_template_kwargs_effective": {
+    "enable_thinking": false
+  },
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "elapsed_sec": 330.55,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131824",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.46
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T18:08:13.403686+00:00"
+}

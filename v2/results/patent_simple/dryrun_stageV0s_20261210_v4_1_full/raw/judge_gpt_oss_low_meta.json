@@ -1,0 +1,41 @@
+{
+  "setting": "gpt_oss_low",
+  "model_id": "openai/gpt-oss-120b",
+  "hf_revision": "dry_run_mock_revision",
+  "vllm_version": "0.35.0",
+  "dtype": "auto",
+  "quantization": "mxfp4_native",
+  "chat_template_kwargs_requested": {
+    "reasoning_effort": "low"
+  },
+  "chat_template_kwargs_effective": {
+    "reasoning_effort": "low"
+  },
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "claude_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/raw/gold300_needed_fixed_dryrun.jsonl",
+  "claude_needed_sha256": "a8fd5b228e0fbb48f8a3508976a5d8fdebd5f48ea87c744ef276ce6e8920ccf6",
+  "self_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/raw/needed_gpt_oss_low_205.jsonl",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "epitome_hashes": {
+    "epitome200_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv",
+    "epitome200_sha256": "a729e573b61084a7c99e18973e0f9891998023f9f4d2c85ee4091bbdb88121e3"
+  },
+  "elapsed_needed_sec": 0.0,
+  "elapsed_gold_self_sec": 0.01,
+  "elapsed_gold_claude_sec": 0.01,
+  "elapsed_epitome_sec": 0.0,
+  "gpu_info": {
+    "hostname": "h200-01",
+    "cuda_visible_devices": "unset",
+    "slurm_job_id": null,
+    "gpus": []
+  },
+  "dry_run": true,
+  "timestamp_utc": "2026-12-10T09:39:26.072565+00:00"
+}

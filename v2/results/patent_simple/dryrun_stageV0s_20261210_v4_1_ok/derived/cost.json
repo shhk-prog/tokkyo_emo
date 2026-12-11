@@ -1,0 +1,31 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "model_resolved": "claude-sonnet-5-5",
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "cap_usd": 1.5,
+  "warning_80pct_usd": 1.2,
+  "phase_a_needed_205": {
+    "n_records": 205,
+    "n_parse_ok": 205,
+    "n_parse_fail": 0,
+    "input_tokens": 133250,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 6560,
+    "est_usd": 0.3321
+  },
+  "phase_b_gold300": {
+    "n_records": 244,
+    "n_parse_ok": 244,
+    "n_parse_fail": 0,
+    "input_tokens": 427000,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 31720,
+    "est_usd": 1.1712
+  },
+  "total_usd": 1.5033,
+  "dry_run": true,
+  "updated_at_utc": "2026-12-10T08:39:46.836587+00:00"
+}

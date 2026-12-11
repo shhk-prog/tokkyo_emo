@@ -1,0 +1,30 @@
+{
+  "model_alias": "llama31_8b",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "hf_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "params_b": 8.0,
+  "family": "llama",
+  "role_note": "同系列（Llama）でのサイズ比較候補（主候補）",
+  "dtype": "bfloat16",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "max_new_tokens": 160,
+  "gpu_memory_utilization": 0.9,
+  "vllm_version": "0.35.0",
+  "elapsed_sec": 178.1,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131760",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.57
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T15:05:56.333266+00:00"
+}

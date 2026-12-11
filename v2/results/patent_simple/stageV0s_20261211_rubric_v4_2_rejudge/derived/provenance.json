@@ -1,0 +1,23 @@
+{
+  "run_id": "stageV0s_20261211_rubric_v4_2_rejudge",
+  "rubric_v4_2_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_judge_rubric_v4_2_definitions_v2.md",
+  "rubric_v4_2_sha256": "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e",
+  "v4_1_run_dir": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection",
+  "slurm_fairshare_config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/slurm_fairshare.yaml",
+  "slurm_fairshare_config_sha256": "ee565faef37157be306aa426856a74f0309293f90e14a0811d0a2af888aa1676",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "settings": [
+    "gpt_oss_low",
+    "qwen38_nothink"
+  ],
+  "claude_v4_1_unchanged_reason": "承認1の累計上限 $2.50 に対し既に $2.2746 使用済みであり、再採点すると上限を超えるため v4.1 のままとする。",
+  "reuse_300_limitation_note": "同じ 300 件を選定に 2 回使用している（v4.1 選定 → v4.2 再選定）。報告書の限界章にも記載する。",
+  "review_sheet_used": null,
+  "user_a1_only_count": null,
+  "dry_run": false
+}

@@ -1,0 +1,135 @@
+# Slurm・FairShare 最適化設定（tokkyo_emo/v2 共通規約）
+# 2026-12-10 策定（クラスタ実測構成および vLLM FairShare ベンチマークに基づく）
+
+schema_version: 1
+updated_at: "2026-12-10"
+
+# ==============================================================================
+# 1. Slurm 共通実行ルール（全ジョブ原則適用）
+# ==============================================================================
+common_policy:
+  tasks_per_job: 1
+  gpus_per_task: 1               # 原則 1 task = 1 GPU（2枚以上要求は避ける）
+  cpus_per_task: 1               # --cpus-per-task=1（CPU増設は速度向上せずコスト増）
+  specify_mem: false             # --mem は指定しない
+  specify_time: false            # --time は指定しない
+  forbid_partitions:
+    - all                        # 係数46（h100=31比で1.48倍の無駄コスト）のため禁止
+  discourage_partitions:
+    - 6000ada                    # 係数31とh100同単価だがVRAM 48GB・性能低のため非推奨
+  env:
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    NUMEXPR_NUM_THREADS: "1"
+    TOKENIZERS_PARALLELISM: "true"
+    PYTHONUNBUFFERED: "1"
+    VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+
+# ==============================================================================
+# 2. FairShare 計算式（係数 = gpu_weight * n_gpu + cpu_cores）
+# ==============================================================================
+fairshare_formula:
+  h100:
+    gpu_weight: 30
+    cost_1gpu_1cpu_per_hour: 31
+    nodes: ["iag-02", "iag-03"]
+    note: "iag-03 は H100 NVL 94GB × 3。大型モデル無量子化 1 GPU 推論の標準枠。"
+  6000ada:
+    gpu_weight: 30
+    cost_1gpu_1cpu_per_hour: 31
+    nodes: ["iag-01"]
+    note: "h100 と同単価(31)だが VRAM 48GB・低スループットのため非推奨。"
+  a6000:
+    gpu_weight: 15
+    cost_1gpu_1cpu_per_hour: 16
+    nodes: ["a6000-02", "a6000-03"]  # a6000-01 は 2026-12-10 時点で down
+    note: "単価が h100 の約半額(16 vs 31)。3B〜7B級の小型モデル 1 GPU 処理で最安候補。27B〜120B無量子化モデルは48GB 1枚に収まらず、2枚だと係数31となりh100 1枚に劣るため不適。"
+  h200:
+    gpu_weight: 40
+    cost_1gpu_1cpu_per_hour: 41
+    nodes: ["h200-01"]
+    note: "h100 比 +32% 高単価(41 vs 31)。VRAM 141GB で巨大バッチ・KV/Mambaキャッシュ余裕が大きく、h100混雑時または1.32倍以上高速化できる超長文・大モデル時の代替枠。"
+  all:
+    gpu_weight: 45
+    cost_1gpu_1cpu_per_hour: 46
+    nodes: ["iag-01", "iag-02", "iag-03"]
+    note: "使用禁止（同一ノードでも h100 パーティションより 1.48 倍高コスト）。"
+
+# ==============================================================================
+# 3. 推奨ノード／パーティション・プロファイル（タスク別）
+# ==============================================================================
+profiles:
+  h100_iag03:
+    description: "既定プロファイル：大型ローカルモデル（27B/31B/120B MXFP4）の無量子化 1 GPU 推論（判定役・ユーザー役）"
+    partition: "h100"
+    nodelist: "iag-03"
+    gres: "gpu:1"
+    cpus_per_task: 1
+    recommended_for:
+      - "Qwen/Qwen3.8-27B (BF16, ~51 GiB)"
+      - "google/gemma-4-31B-it (BF16, ~62 GiB)"
+      - "openai/gpt-oss-120b (MXFP4, ~65 GiB)"
+      - "Stage V0-s 判定役・ユーザー役、Stage V1〜V3 採点・台本生成"
+
+  h100_any:
+    description: "h100 パーティション内の空きノード優先（iag-03 混雑時の待ち時間短縮）"
+    partition: "h100"
+    nodelist: null
+    gres: "gpu:1"
+    cpus_per_task: 1
+    recommended_for:
+      - "iag-03 が満杯で待ち時間を減らしたい場合の 27B/31B/120B 推論（iag-02 の VRAM 容量・空き状況を事前確認）"
+
+  a6000_small_model:
+    description: "小型対象モデル（3B〜7B級、VRAM < 24GB）向け FairShare 最安プロファイル（係数 16/h）"
+    partition: "a6000"
+    nodelist: null
+    gres: "gpu:1"
+    cpus_per_task: 1
+    recommended_for:
+      - "meta-llama/Llama-3.2-3B-Instruct（隠れ状態抽出・介入生成・rerank）"
+      - "Qwen/Qwen2.5-3B-Instruct（参照モデル・対話生成）"
+      - "H100 対比の速度比が 0.52x 以上（例：HF 逐次生成・小バッチ隠れ状態抽出）の処理"
+
+  h200_fallback:
+    description: "h100 混雑時または超大型 KV/Mamba キャッシュが必要な場合の代替プロファイル（係数 41/h）"
+    partition: "h200"
+    nodelist: "h200-01"
+    gres: "gpu:1"
+    cpus_per_task: 1
+    recommended_for:
+      - "h100 が長時間混雑している場合の緊急実行"
+      - "長文大バッチで H100 94GB では preemption が多発し H200 141GB で 1.32x 以上高速化できる場合"
+
+# ==============================================================================
+# 4. vLLM 推論最適化パラメータ（FairShare 最小化ガイドライン）
+# ==============================================================================
+vllm_optimization:
+  gpu_memory_utilization: 0.90
+  # 7B 級ベンチマーク（出力256tok）に基づく入力長別の基準バッチサイズ
+  batch_size_by_input_tokens_7b_ref:
+    le_256: 512
+    le_1024: 384
+    gt_1024: 320
+  # 大型・ハイブリッド（Mamba/GDN）モデル向け安全バッチ・同時シーケンス上限
+  # 長文入力（2,000〜4,500 tok）や Mamba キャッシュ制約時は段階的に調整（128 -> 96 -> 64）
+  model_overrides:
+    "Qwen/Qwen3.8-27B":
+      gpu_memory_utilization: 0.90
+      max_model_len: 16384
+      max_num_seqs: 128          # H100 NVL 94GB での実測 Mamba cache blocks=574 に対し安全余裕を確保
+      batch_size_judge: 128      # rubric v4.1 (入力 ~1.5k〜4.3k tok, prefix caching 有効)
+      fallback_batch_steps: [128, 96, 64]
+    "openai/gpt-oss-120b":
+      gpu_memory_utilization: 0.90
+      max_model_len: 16384
+      max_num_seqs: 128
+      batch_size_judge: 128
+      fallback_batch_steps: [128, 96, 64, 32]
+    "google/gemma-4-31B-it":
+      gpu_memory_utilization: 0.78  # usersim では参照モデル(3B)と GPU 共有時は 0.78、単独時は 0.90
+      max_model_len: 8192
+      max_num_seqs: 64
+      batch_size_usersim: 16
+      fallback_batch_steps: [64, 32, 16]

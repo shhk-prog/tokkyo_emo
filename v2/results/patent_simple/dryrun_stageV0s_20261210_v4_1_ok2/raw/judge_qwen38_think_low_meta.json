@@ -1,0 +1,40 @@
+{
+  "setting": "qwen38_think_low",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "hf_revision": "dry_run_mock_revision",
+  "vllm_version": "0.35.0",
+  "dtype": "bfloat16",
+  "quantization": "none (bf16)",
+  "chat_template_kwargs_requested": {
+    "enable_thinking": true,
+    "reasoning_effort": "low"
+  },
+  "chat_template_kwargs_effective": {
+    "enable_thinking": true,
+    "reasoning_effort": "low"
+  },
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "fixed_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_ok2/raw/gold300_needed_fixed_dryrun.jsonl",
+  "fixed_needed_sha256": "c6583293e235ff66c7b127dacaa3c4707fe9d936ea44f3fcdeb365c043e4cc99",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "epitome_hashes": {
+    "epitome200_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv",
+    "epitome200_sha256": "a729e573b61084a7c99e18973e0f9891998023f9f4d2c85ee4091bbdb88121e3"
+  },
+  "elapsed_gold_sec": 0.01,
+  "elapsed_epitome_sec": 0.0,
+  "gpu_info": {
+    "hostname": "h200-01",
+    "cuda_visible_devices": "unset",
+    "slurm_job_id": null,
+    "gpus": []
+  },
+  "dry_run": true,
+  "timestamp_utc": "2026-12-10T08:40:23.772226+00:00"
+}

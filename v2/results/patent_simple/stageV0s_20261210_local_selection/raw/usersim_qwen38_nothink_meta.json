@@ -1,0 +1,24 @@
+{
+  "model_alias": "qwen38_nothink",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "hf_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "reference_model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "reference_hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "vllm_version": "0.35.0",
+  "quantization": "none (bf16)",
+  "elapsed_sec": 394.26,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131843",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.38
+      }
+    ]
+  },
+  "dry_run": false
+}

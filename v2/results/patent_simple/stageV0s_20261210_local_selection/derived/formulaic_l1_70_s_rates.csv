@@ -1,0 +1,8 @@
+setting,needed_source,role_type,n_formulaic_l1,n_parse_ok,n_parse_fail,n_s1_s5,s1_s5_rate_valid,s1_s5_rate_of_70,a1_rate_valid,s1,s2,s3,s4,s5
+claude_sonnet_5_5_v4_1,claude_self,api_reference_v4_1,70,70,0,15,0.2143,0.2143,0.9714,13,0,0,4,1
+qwen38_nothink,self_needed,local_primary_self_needed,70,70,0,25,0.3571,0.3571,0.9143,19,0,2,9,9
+qwen38_nothink,claude_needed,local_ref_claude_needed,70,70,0,25,0.3571,0.3571,0.9,20,0,2,9,8
+gpt_oss_low,self_needed,local_primary_self_needed,70,70,0,46,0.6571,0.6571,0.3429,45,1,0,4,0
+gpt_oss_low,claude_needed,local_ref_claude_needed,70,70,0,47,0.6714,0.6714,0.3571,47,1,0,1,0
+gpt_oss_medium,self_needed,local_primary_self_needed,70,60,10,37,0.6167,0.5286,0.45,37,0,0,1,0
+gpt_oss_medium,claude_needed,local_ref_claude_needed,70,61,9,36,0.5902,0.5143,0.459,36,0,0,1,0

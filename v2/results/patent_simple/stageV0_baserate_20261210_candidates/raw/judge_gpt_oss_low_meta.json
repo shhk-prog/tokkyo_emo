@@ -1,0 +1,27 @@
+{
+  "judge_setting": "gpt_oss_low",
+  "judge_model_id": "openai/gpt-oss-120b",
+  "judge_hf_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.9,
+  "vllm_version": "0.35.0",
+  "elapsed_sec": 510.63,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131819",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.57
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T17:13:44.222143+00:00"
+}

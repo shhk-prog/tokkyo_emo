@@ -1,0 +1,38 @@
+{
+  "model_requested": "claude-sonnet-5-5",
+  "model_resolved": "claude-sonnet-5-5",
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "cap_usd": 2.5,
+  "warning_80pct_usd": 2.0,
+  "next_call_est_usd_guard": 0.0,
+  "phase_a_needed_205": {
+    "n_records": 205,
+    "n_api_calls_est": 205,
+    "n_parse_ok": 205,
+    "n_parse_fail": 0,
+    "input_tokens": 30750,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 102500,
+    "output_tokens": 6560,
+    "est_usd": 0.1476,
+    "mean_usd_per_record": 0.00072,
+    "max_usd_per_record": 0.00072
+  },
+  "phase_b_gold300": {
+    "n_records": 300,
+    "n_api_calls_est": 300,
+    "n_parse_ok": 300,
+    "n_parse_fail": 0,
+    "input_tokens": 105000,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 420000,
+    "output_tokens": 39000,
+    "est_usd": 0.684,
+    "mean_usd_per_record": 0.00228,
+    "max_usd_per_record": 0.00228
+  },
+  "total_usd": 0.8316,
+  "dry_run": true,
+  "updated_at_utc": "2026-12-10T09:39:17.963068+00:00"
+}

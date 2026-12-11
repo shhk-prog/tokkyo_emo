@@ -1,0 +1,19 @@
+{
+  "run_id": "stageV0_baserate_20261210_candidates",
+  "judge_setting": "gpt_oss_low",
+  "rubric_version": "v4_1",
+  "model_aliases": [
+    "llama31_8b",
+    "qwen25_7b"
+  ],
+  "seed": 20261210,
+  "vllm_version": "0.35.0",
+  "gpu_info": {
+    "hostname": "h200-01",
+    "cuda_visible_devices": "unset",
+    "slurm_job_id": null,
+    "gpus": []
+  },
+  "qwen25_family_note": "Qwen/Qwen2.5-7B-Instruct は台本作りの参照モデル（Qwen/Qwen2.5-3B-Instruct）と同じ Qwen2.5 系列である。",
+  "dry_run": false
+}

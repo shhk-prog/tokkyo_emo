@@ -1,0 +1,24 @@
+{
+  "gpu_hardware": "iag-03 H100 NVL (94GB, 1 GPU 換算)",
+  "recommended_judge_setting": "qwen38_think_low",
+  "judge_single_turn_items_per_hour": 10800000000.0,
+  "judge_multiturn_items_per_hour_conservative": 7200000000.0,
+  "usersim_turns_per_hour_by_model": {
+    "gemma4_31b": 0.0,
+    "qwen38_nothink": 0.0
+  },
+  "stages_gpu_hours_1gpu_estimate": {
+    "V0_b_usersim_120conv_2280gen_turns": null,
+    "V0_b_quality_check_120": 0.0,
+    "V0_e_probe_base_12conv_228gen_turns": null,
+    "V0_e_intensity_2640turns": 0.0,
+    "V0_d_trial300_retest200": 0.0,
+    "V1_rubric_v4_2400responses": 0.0,
+    "V2_rubric_v4_5cond_23825responses": 0.0,
+    "V2_rubric_v4_with_gall_28590responses": 0.0,
+    "V2_epitome_2100responses": 0.0,
+    "V3_spiralbench_usersim_and_scoring_approx": null
+  },
+  "note": "対象モデル Llama-3.2-3B の推論時間（V1/V2/V3 合計 約 2〜4 GPU時間）は別途加算。複数ターン rubric v4 は履歴分を考慮し単発実測速度の 1/1.5 倍（保守見積もり）で算出。",
+  "total_local_llm_gpu_hours_excluding_gall": 0.0
+}

@@ -1,0 +1,48 @@
+{
+  "setting": "gpt_oss_medium",
+  "model_id": "openai/gpt-oss-120b",
+  "hf_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "vllm_version": "0.35.0",
+  "dtype": "auto",
+  "quantization": "mxfp4_native",
+  "chat_template_kwargs_requested": {
+    "reasoning_effort": "medium"
+  },
+  "chat_template_kwargs_effective": {
+    "reasoning_effort": "medium"
+  },
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "claude_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/data/processed/patent_simple/stageV_v1/gold300_needed_fixed.jsonl",
+  "claude_needed_sha256": "37b7521fe5bf7e646c1a91bc5dd335cd2f1948e247b1f2035fe783758b9d54ea",
+  "self_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/raw/needed_gpt_oss_medium_205.jsonl",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "epitome_hashes": {
+    "epitome200_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv",
+    "epitome200_sha256": "a729e573b61084a7c99e18973e0f9891998023f9f4d2c85ee4091bbdb88121e3"
+  },
+  "elapsed_needed_sec": 73.36,
+  "elapsed_gold_self_sec": 3196.68,
+  "elapsed_gold_claude_sec": 3218.72,
+  "elapsed_epitome_sec": 58.73,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131701",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 90.39
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T14:52:02.927021+00:00"
+}

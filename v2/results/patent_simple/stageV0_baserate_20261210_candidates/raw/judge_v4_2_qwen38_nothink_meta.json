@@ -1,0 +1,27 @@
+{
+  "judge_setting": "qwen38_nothink",
+  "judge_model_id": "Qwen/Qwen3.8-27B",
+  "judge_hf_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "rubric_version": "v4_2_definitions_v2",
+  "rubric_sha256": "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.9,
+  "vllm_version": "0.35.0",
+  "elapsed_sec": 190.26,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131827",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.46
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T18:11:30.566947+00:00"
+}

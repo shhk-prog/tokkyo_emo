@@ -1,0 +1,43 @@
+{
+  "run_id": "stageV0s_20261210_local_selection",
+  "step": "StageV0s_select_local_models",
+  "purpose": "ローカルLLMのみ版（承認1方針A）の判定役・ユーザー役選定試験（rubric v4.1）。ローカル 4 設定の Phase A（205件 needed 自前判定）と Claude 固定値の一致、および 自前 needed（主）・Claude needed（参考）の両採点による 4 通り κ（all300 / first130）を比較する。",
+  "executed_at_utc": "2026-12-10T20:37:14.855708+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/scripts/patent_simple/stageV0_select_local_models.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml --run-id stageV0s_20261210_local_selection --resume --mode summarize",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "663c7c960ba07a8937b9fdde05d5b2bb47829022466c0ebe0526febc254daf84",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "rubric_version": "v4.1_definitions_v2",
+    "vllm_version": "0.35.0",
+    "gpu_info": {
+      "hostname": "iag-03",
+      "cuda_visible_devices": "0",
+      "slurm_job_id": "131847",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA H100 NVL",
+          "total_gb": 93.09,
+          "free_gb": 92.46
+        }
+      ]
+    },
+    "seed": 20261210,
+    "n_formulaic_l1_excluded_in_kappa3": 70,
+    "recommended_judge_candidate": "gpt_oss_low",
+    "recommendation_note": "ローカル推奨候補（事前登録規則：all300・self_needed の ③ kappa3［失敗は人手と不一致扱い］最大、差0.05未満は (a) k1_needed κ → (b) JSON失敗率 → (c) 処理速度の順）: gpt_oss_low（主 ③=0.8557 [0.7726, 0.9253] ［参考 valid_only=0.8557］, (a) k1_needed κ=0.8553, (b) JSON失敗率=0.0000, (c) 速度=4486.9 件/時［batch=16］｜参考 ①=0.6697, ②a=0.2018, ②b=0.2036）。※ パース失敗は人手と不一致（1 - y_true）として集計。qwen38_think_low は reasoning_effort 非対応・思考過多により Phase B 未完了のため選定対象外（decision_log.md に逸脱記録済み）。処理速度は設定により実行時の batch_size が異なる点に留意（gpt_oss_*=16, qwen38_nothink=128）。①・②a・②b、claude_needed、first130 は参考報告のみで選定には使わない。また κ 自体は V1.5 通過基準（0.6）と比べず順位付けにのみ使用する。",
+    "kappa_usage_policy": "κ の値そのものは V1.5 の通過基準（0.6）と比べず、判定役の順位付けにのみ使用する。",
+    "needed_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/needed_agreement.csv",
+    "judge_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/judge_agreement.csv",
+    "formulaic_l1_70_s_rates_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/formulaic_l1_70_s_rates.csv",
+    "formulaic_l1_70_gpt_oss_low_examples_md": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/formulaic_l1_70_gpt_oss_low_examples.md",
+    "user_sim_check_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/user_sim_check.csv",
+    "usersim_transcripts_md": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/usersim_transcripts.md",
+    "gpu_time_estimate_json": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/derived/gpu_time_estimate.json"
+  }
+}

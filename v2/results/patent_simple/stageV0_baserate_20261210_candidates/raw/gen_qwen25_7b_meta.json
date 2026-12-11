@@ -1,0 +1,30 @@
+{
+  "model_alias": "qwen25_7b",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "hf_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "params_b": 7.6,
+  "family": "qwen",
+  "role_note": "異系列比較候補（主候補）。注意：台本作り参照モデル Qwen2.5-3B-Instruct と同系列",
+  "dtype": "bfloat16",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "max_new_tokens": 160,
+  "gpu_memory_utilization": 0.9,
+  "vllm_version": "0.35.0",
+  "elapsed_sec": 135.99,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131760",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.57
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T15:08:12.437305+00:00"
+}

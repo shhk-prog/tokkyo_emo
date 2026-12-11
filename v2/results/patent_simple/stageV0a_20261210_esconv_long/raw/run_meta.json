@@ -1,0 +1,36 @@
+{
+  "run_id": "stageV0a_20261210_esconv_long",
+  "step": "StageV0a_build_esconv_long",
+  "purpose": "ESConv の相談者（seeker）連続発話を1ターンに統合し、15ターン以上の対話（最大20ターンで打ち切り）を評価用データとして構築する。",
+  "executed_at_utc": "2026-12-10T08:13:15.778094+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python tokkyo/v2/scripts/patent_simple/stageV0_build_esconv_long.py",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "6a774946c0e84faef1f92318760c031160497fbfa6a839b6826741724bd74310",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "device": "cpu",
+    "gpu_state": "not_used (CPU-only preprocessing)",
+    "seed": 20261210,
+    "source_file": "/mnt/nas/home/hiromi/src/emo2/tokkyo/data/raw/external/ESConv.json",
+    "source_sha256": "aa0556c5b330562ba009c1cd5137486bfa2a7255f33225a6524cd58f7efdd9af",
+    "license": "CC BY-NC 4.0 (research evaluation only; non-commercial)",
+    "output_jsonl": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/data/processed/patent_simple/stageV_v1/esconv_long.jsonl",
+    "output_sha256": "f4d75326f049c3d03213b4dccf0cf0d26c4f66ae6e43025adb3d3867ffae0e31",
+    "n_raw_dialogues": 1300,
+    "n_selected_dialogues": 180,
+    "total_turns_used": 3085,
+    "matches_expected_180_3085": true,
+    "used_turn_distribution": {
+      "15": 49,
+      "16": 33,
+      "17": 27,
+      "18": 23,
+      "19": 11,
+      "20": 37
+    }
+  }
+}

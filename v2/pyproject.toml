@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokkyo-patent-v2"
+version = "0.1.0"
+description = "Stage V (v2) experiments for psychological guardrail patent validation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "vllm",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "scikit-learn",
+    "pyyaml",
+    "python-dotenv",
+    "requests",
+    "huggingface-hub",
+    "transformers",
+    "accelerate",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools]
+py-modules = []

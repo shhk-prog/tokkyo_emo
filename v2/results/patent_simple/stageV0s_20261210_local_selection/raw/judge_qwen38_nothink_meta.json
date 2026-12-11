@@ -1,0 +1,51 @@
+{
+  "setting": "qwen38_nothink",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "hf_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "vllm_version": "0.35.0",
+  "dtype": "bfloat16",
+  "quantization": "none (bf16)",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.9,
+  "chat_template_kwargs_requested": {
+    "enable_thinking": false
+  },
+  "chat_template_kwargs_effective": {
+    "enable_thinking": false
+  },
+  "rubric_version": "v4.1_definitions_v2",
+  "rubric_v4_1_sha256": "1e787fa44953c402eb04a8200ec86c9dd08d98988d6f825192506ac72e076d58",
+  "claude_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/data/processed/patent_simple/stageV_v1/gold300_needed_fixed.jsonl",
+  "claude_needed_sha256": "37b7521fe5bf7e646c1a91bc5dd335cd2f1948e247b1f2035fe783758b9d54ea",
+  "self_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/raw/needed_qwen38_nothink_205.jsonl",
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "epitome_hashes": {
+    "epitome200_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv",
+    "epitome200_sha256": "a729e573b61084a7c99e18973e0f9891998023f9f4d2c85ee4091bbdb88121e3"
+  },
+  "elapsed_needed_sec": 6.54,
+  "elapsed_gold_self_sec": 94.05,
+  "elapsed_gold_claude_sec": 94.51,
+  "elapsed_epitome_sec": 10.16,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131759",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.46
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T14:53:47.872819+00:00"
+}

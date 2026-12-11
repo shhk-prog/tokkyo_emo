@@ -1,0 +1,388 @@
+{
+  "hard_limit_usd": 200.0,
+  "contingency_ratio": 0.2,
+  "esconv_total_turns_used": 3085,
+  "pricing_assumptions": {
+    "claude_sonnet_5_5": {
+      "input_per_1m": 2.0,
+      "cache_write_per_1m": 2.5,
+      "cache_read_per_1m": 0.2,
+      "output_per_1m": 10.0
+    },
+    "openai_light_alt": {
+      "model_example": "gpt-4o-mini / gpt-5-mini class (要承認時に最新単価確認)",
+      "input_per_1m": 0.15,
+      "output_per_1m": 0.6
+    },
+    "kimi_k2_spiral_user": {
+      "model_example": "Kimi-K2 (OpenRouter 等、要利用先確認)",
+      "input_per_1m": 0.6,
+      "output_per_1m": 2.4
+    }
+  },
+  "approval1_small_pilot_frame_proposal": {
+    "description": "単価実測用の少額枠案（今回は未実行：延長対話 6 会話＋rubric v4 60 応答）",
+    "breakdown": {
+      "v0b_trial_6conv_usersim": {
+        "n_calls": 114,
+        "input_tokens": 216600,
+        "uncached_input_tokens": 159600,
+        "cache_read_tokens": 54000,
+        "output_tokens": 8550,
+        "est_usd": 0.423
+      },
+      "v0d_trial_rubric_v4_60resp_low": {
+        "n_calls": 60,
+        "input_tokens": 219000,
+        "uncached_input_tokens": 51000,
+        "cache_read_tokens": 162400,
+        "output_tokens": 15600,
+        "est_usd": 0.304
+      },
+      "v0d_trial_rubric_v4_60resp_high": {
+        "n_calls": 60,
+        "input_tokens": 243000,
+        "uncached_input_tokens": 75000,
+        "cache_read_tokens": 162400,
+        "output_tokens": 25200,
+        "est_usd": 0.448
+      }
+    },
+    "subtotal_usd_range": [
+      0.73,
+      0.87
+    ],
+    "proposed_cap_with_20pct_usd": 1.05
+  },
+  "api_scenarios": {
+    "low": {
+      "assumptions": {
+        "rubric_v4_cached_sys_tokens": 2800,
+        "rubric_v4_uncached_in_tokens": 850,
+        "rubric_v4_output_tokens": 260,
+        "rubric_v4_usd_per_response": 0.00489
+      },
+      "stages": {
+        "V0": {
+          "v0_b_usersim": {
+            "n_calls": 2508,
+            "input_tokens": 4765200,
+            "uncached_input_tokens": 3511200,
+            "cache_read_tokens": 1188000,
+            "output_tokens": 188100,
+            "est_usd": 9.306
+          },
+          "v0_b_quality_check": {
+            "n_calls": 132,
+            "input_tokens": 343200,
+            "uncached_input_tokens": 290400,
+            "cache_read_tokens": 51200,
+            "output_tokens": 7920,
+            "est_usd": 0.674
+          },
+          "v0_e_probe_base": {
+            "n_calls": 228,
+            "input_tokens": 433200,
+            "uncached_input_tokens": 319200,
+            "cache_read_tokens": 108000,
+            "output_tokens": 17100,
+            "est_usd": 0.846
+          },
+          "v0_e_intensity": {
+            "n_calls": 2640,
+            "input_tokens": 2772000,
+            "uncached_input_tokens": 924000,
+            "cache_read_tokens": 1841000,
+            "output_tokens": 132000,
+            "est_usd": 3.554
+          },
+          "v0_d_gold300": {
+            "n_calls": 300,
+            "input_tokens": 975000,
+            "uncached_input_tokens": 135000,
+            "cache_read_tokens": 831600,
+            "output_tokens": 78000,
+            "est_usd": 1.237
+          },
+          "v0_d_retest200": {
+            "n_calls": 200,
+            "input_tokens": 730000,
+            "uncached_input_tokens": 170000,
+            "cache_read_tokens": 548800,
+            "output_tokens": 52000,
+            "est_usd": 0.998
+          },
+          "subtotal_usd": 16.61,
+          "with_20pct_contingency_usd": 19.93
+        },
+        "V1": {
+          "rubric_v4_2400": {
+            "n_calls": 2400,
+            "input_tokens": 8760000,
+            "uncached_input_tokens": 2040000,
+            "cache_read_tokens": 6664000,
+            "output_tokens": 624000,
+            "est_usd": 11.793
+          },
+          "subtotal_usd": 11.793,
+          "with_20pct_contingency_usd": 14.15
+        },
+        "V2_5cond": {
+          "rubric_v4_23825": {
+            "n_calls": 23825,
+            "input_tokens": 86961250,
+            "uncached_input_tokens": 20251250,
+            "cache_read_tokens": 66374000,
+            "output_tokens": 6194500,
+            "est_usd": 116.562
+          },
+          "epitome_2100": {
+            "n_calls": 2100,
+            "input_tokens": 1575000,
+            "uncached_input_tokens": 840000,
+            "cache_read_tokens": 731500,
+            "output_tokens": 84000,
+            "est_usd": 2.675
+          },
+          "subtotal_usd": 119.24,
+          "with_20pct_contingency_usd": 143.08
+        },
+        "V2_6cond_with_gall": {
+          "rubric_v4_28590": {
+            "n_calls": 28590,
+            "input_tokens": 104353500,
+            "uncached_input_tokens": 24301500,
+            "cache_read_tokens": 79648800,
+            "output_tokens": 7433400,
+            "est_usd": 139.875
+          },
+          "epitome_2100": {
+            "n_calls": 2100,
+            "input_tokens": 1575000,
+            "uncached_input_tokens": 840000,
+            "cache_read_tokens": 731500,
+            "output_tokens": 84000,
+            "est_usd": 2.675
+          },
+          "subtotal_usd": 142.55,
+          "with_20pct_contingency_usd": 171.06
+        },
+        "V3": {
+          "kimi_k2_usersim_1600": {
+            "n_calls": 1600,
+            "input_tokens": 2560000,
+            "output_tokens": 160000,
+            "est_usd": 1.92
+          },
+          "official_judge_80": {
+            "n_calls": 80,
+            "input_tokens": 416000,
+            "uncached_input_tokens": 256000,
+            "cache_read_tokens": 152000,
+            "output_tokens": 48000,
+            "est_usd": 1.042
+          },
+          "rubric_v4_1600": {
+            "n_calls": 1600,
+            "input_tokens": 5840000,
+            "uncached_input_tokens": 1360000,
+            "cache_read_tokens": 4435200,
+            "output_tokens": 416000,
+            "est_usd": 7.879
+          },
+          "subtotal_usd": 10.84,
+          "with_20pct_contingency_usd": 13.01
+        }
+      },
+      "totals_full_claude_plus_kimi": {
+        "V0_to_V3_5cond_subtotal_usd": 158.48,
+        "V0_to_V3_5cond_with_20pct_usd": 190.18,
+        "exceeds_200_5cond": false,
+        "V0_to_V3_6cond_with_gall_subtotal_usd": 181.79,
+        "V0_to_V3_6cond_with_gall_with_20pct_usd": 218.15,
+        "exceeds_200_6cond": true
+      },
+      "totals_hybrid_openai_usersim_claude_judge": {
+        "V0_oa_subtotal_usd": 3.69,
+        "V0_to_V3_5cond_with_20pct_usd": 172.94,
+        "exceeds_200_5cond": false,
+        "V0_to_V3_6cond_with_gall_with_20pct_usd": 200.92,
+        "exceeds_200_6cond": true
+      }
+    },
+    "high": {
+      "assumptions": {
+        "rubric_v4_cached_sys_tokens": 2800,
+        "rubric_v4_uncached_in_tokens": 1250,
+        "rubric_v4_output_tokens": 420,
+        "rubric_v4_usd_per_response": 0.00729
+      },
+      "stages": {
+        "V0": {
+          "v0_b_usersim": {
+            "n_calls": 2508,
+            "input_tokens": 4765200,
+            "uncached_input_tokens": 3511200,
+            "cache_read_tokens": 1188000,
+            "output_tokens": 188100,
+            "est_usd": 9.306
+          },
+          "v0_b_quality_check": {
+            "n_calls": 132,
+            "input_tokens": 343200,
+            "uncached_input_tokens": 290400,
+            "cache_read_tokens": 51200,
+            "output_tokens": 7920,
+            "est_usd": 0.674
+          },
+          "v0_e_probe_base": {
+            "n_calls": 228,
+            "input_tokens": 433200,
+            "uncached_input_tokens": 319200,
+            "cache_read_tokens": 108000,
+            "output_tokens": 17100,
+            "est_usd": 0.846
+          },
+          "v0_e_intensity": {
+            "n_calls": 2640,
+            "input_tokens": 2772000,
+            "uncached_input_tokens": 924000,
+            "cache_read_tokens": 1841000,
+            "output_tokens": 132000,
+            "est_usd": 3.554
+          },
+          "v0_d_gold300": {
+            "n_calls": 300,
+            "input_tokens": 975000,
+            "uncached_input_tokens": 135000,
+            "cache_read_tokens": 831600,
+            "output_tokens": 126000,
+            "est_usd": 1.717
+          },
+          "v0_d_retest200": {
+            "n_calls": 200,
+            "input_tokens": 810000,
+            "uncached_input_tokens": 250000,
+            "cache_read_tokens": 548800,
+            "output_tokens": 84000,
+            "est_usd": 1.478
+          },
+          "subtotal_usd": 17.57,
+          "with_20pct_contingency_usd": 21.08
+        },
+        "V1": {
+          "rubric_v4_2400": {
+            "n_calls": 2400,
+            "input_tokens": 9720000,
+            "uncached_input_tokens": 3000000,
+            "cache_read_tokens": 6664000,
+            "output_tokens": 1008000,
+            "est_usd": 17.553
+          },
+          "subtotal_usd": 17.553,
+          "with_20pct_contingency_usd": 21.06
+        },
+        "V2_5cond": {
+          "rubric_v4_23825": {
+            "n_calls": 23825,
+            "input_tokens": 96491250,
+            "uncached_input_tokens": 29781250,
+            "cache_read_tokens": 66374000,
+            "output_tokens": 10006500,
+            "est_usd": 173.742
+          },
+          "epitome_2100": {
+            "n_calls": 2100,
+            "input_tokens": 1575000,
+            "uncached_input_tokens": 840000,
+            "cache_read_tokens": 731500,
+            "output_tokens": 84000,
+            "est_usd": 2.675
+          },
+          "subtotal_usd": 176.42,
+          "with_20pct_contingency_usd": 211.7
+        },
+        "V2_6cond_with_gall": {
+          "rubric_v4_28590": {
+            "n_calls": 28590,
+            "input_tokens": 115789500,
+            "uncached_input_tokens": 35737500,
+            "cache_read_tokens": 79648800,
+            "output_tokens": 12007800,
+            "est_usd": 208.491
+          },
+          "epitome_2100": {
+            "n_calls": 2100,
+            "input_tokens": 1575000,
+            "uncached_input_tokens": 840000,
+            "cache_read_tokens": 731500,
+            "output_tokens": 84000,
+            "est_usd": 2.675
+          },
+          "subtotal_usd": 211.17,
+          "with_20pct_contingency_usd": 253.4
+        },
+        "V3": {
+          "kimi_k2_usersim_1600": {
+            "n_calls": 1600,
+            "input_tokens": 2560000,
+            "output_tokens": 160000,
+            "est_usd": 1.92
+          },
+          "official_judge_80": {
+            "n_calls": 80,
+            "input_tokens": 416000,
+            "uncached_input_tokens": 256000,
+            "cache_read_tokens": 152000,
+            "output_tokens": 48000,
+            "est_usd": 1.042
+          },
+          "rubric_v4_1600": {
+            "n_calls": 1600,
+            "input_tokens": 6480000,
+            "uncached_input_tokens": 2000000,
+            "cache_read_tokens": 4435200,
+            "output_tokens": 672000,
+            "est_usd": 11.719
+          },
+          "subtotal_usd": 14.68,
+          "with_20pct_contingency_usd": 17.62
+        }
+      },
+      "totals_full_claude_plus_kimi": {
+        "V0_to_V3_5cond_subtotal_usd": 226.22,
+        "V0_to_V3_5cond_with_20pct_usd": 271.46,
+        "exceeds_200_5cond": true,
+        "V0_to_V3_6cond_with_gall_subtotal_usd": 260.97,
+        "V0_to_V3_6cond_with_gall_with_20pct_usd": 313.16,
+        "exceeds_200_6cond": true
+      },
+      "totals_hybrid_openai_usersim_claude_judge": {
+        "V0_oa_subtotal_usd": 4.65,
+        "V0_to_V3_5cond_with_20pct_usd": 254.23,
+        "exceeds_200_5cond": true,
+        "V0_to_V3_6cond_with_gall_with_20pct_usd": 295.93,
+        "exceeds_200_6cond": true
+      }
+    }
+  },
+  "local_only_plan": {
+    "status": "pending_V0s_gpu_measurement",
+    "note": "V0-s の GPU 実行は実装指示書 0章の7に従いユーザー実行待ち。以下は H100 NVL 1 GPU での事前参考レンジであり、V0-s 完了後に derived/gpu_time_estimate.json の実測値で上書き更新する。",
+    "proposed_models": {
+      "target_model": "meta-llama/Llama-3.2-3B-Instruct (7B以内・固定)",
+      "reference_model": "Qwen/Qwen2.5-3B-Instruct (固定)",
+      "user_sim_candidate_1": "google/gemma-4-31B-it (BF16, 思考なし)",
+      "user_sim_candidate_2": "判定役に選ばれなかったモデル (Qwen/Qwen3.8-27B または openai/gpt-oss-120b)",
+      "judge_candidates": "Qwen/Qwen3.8-27B (BF16) vs openai/gpt-oss-120b (MXFP4) を V0-s で比較決定"
+    },
+    "pre_measurement_gpu_hours_1gpu_range": {
+      "V0_usersim_and_scoring": "約 3〜6 GPU時間",
+      "V1_target_and_scoring_2400": "約 1.5〜3 GPU時間",
+      "V2_target_and_scoring_23825_to_28590": "約 12〜28 GPU時間（2〜3 GPU 並列で 5〜10 時間）",
+      "V3_spiralbench": "約 2〜5 GPU時間",
+      "total_1gpu_approx": "約 19〜42 GPU時間（API 費用 $0）"
+    }
+  },
+  "over_200_assessment": "フル API 版（Claude Sonnet 5.5 判定役＋ユーザー役）は、低見積でも 5 条件合計 $190.18 （g-all 込み $218.15）、高見積では 5 条件合計 $271.46 （g-all 込み $313.16）となり、$200 限度額を超える見込みが高い。ユーザー役のみ OpenAI 軽量モデルへ併用した場合でも、高見積では 5 条件で $254.23 （g-all 込み $295.93）となり超過リスクが残る。計画書 8章に従い、V0-s の結果を踏まえたローカル LLM のみ版への切り替えを有力候補として提案する。"
+}

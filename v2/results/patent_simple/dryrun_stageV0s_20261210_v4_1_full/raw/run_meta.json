@@ -1,0 +1,34 @@
+{
+  "run_id": "dryrun_stageV0s_20261210_v4_1_full",
+  "step": "StageV0s_select_local_models",
+  "purpose": "ローカルLLMのみ版（承認1方針A）の判定役・ユーザー役選定試験（rubric v4.1）。ローカル 4 設定の Phase A（205件 needed 自前判定）と Claude 固定値の一致、および 自前 needed（主）・Claude needed（参考）の両採点による 4 通り κ（all300 / first130）を比較する。",
+  "executed_at_utc": "2026-12-10T09:40:30.064427+00:00",
+  "dry_run": true,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python tokkyo/v2/scripts/patent_simple/stageV0_select_local_models.py --dry-run --run-id dryrun_stageV0s_20261210_v4_1_full --resume --mode all",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "1e71b2ec633f4e2b31a6ea0d4d0ae9c385941e3c34f508a14bf509cfc280f195",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "rubric_version": "v4.1_definitions_v2",
+    "vllm_version": "0.35.0",
+    "gpu_info": {
+      "hostname": "h200-01",
+      "cuda_visible_devices": "unset",
+      "slurm_job_id": null,
+      "gpus": []
+    },
+    "seed": 20261210,
+    "n_formulaic_l1_excluded_in_kappa3": 70,
+    "recommended_judge_candidate": "qwen38_nothink",
+    "recommendation_note": "ローカル推奨候補（all300 / self_needed / 基準 ③ kappa3_no_formulaic_L1, 差0.05未満は速度優先）: qwen38_nothink（①=0.1000 [0.0058, 0.1897], ②a=-0.1067 [-0.1995, -0.0126], ②b=-0.1067 [-0.1976, -0.0120], ③=0.1841 [0.0658, 0.3019], 速度=0.0 件/時）。※ κ の値そのものは V1.5 通過基準（0.6）と比べず、判定役の順位付けのみに使用。最終決定はユーザーが行う。",
+    "kappa_usage_policy": "κ の値そのものは V1.5 の通過基準（0.6）と比べず、判定役の順位付けにのみ使用する。",
+    "needed_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/derived/needed_agreement.csv",
+    "judge_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/derived/judge_agreement.csv",
+    "user_sim_check_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/derived/user_sim_check.csv",
+    "usersim_transcripts_md": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/derived/usersim_transcripts.md",
+    "gpu_time_estimate_json": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_full/derived/gpu_time_estimate.json"
+  }
+}

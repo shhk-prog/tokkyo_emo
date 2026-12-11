@@ -1,0 +1,26 @@
+{
+  "run_id": "stageV0_20261210_approval1_estimate",
+  "step": "StageV0_approval1_estimate",
+  "purpose": "承認1に向けた V0〜V3 の API 呼び出し件数・トークン数・費用（予備費20%込み）、少額実測枠案、OpenAI 併用案、$200 超過見込み、およびローカル版見積もりを算出する。",
+  "executed_at_utc": "2026-12-10T08:13:16.752668+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python tokkyo/v2/scripts/patent_simple/stageV0_estimate_approval1.py",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "6a774946c0e84faef1f92318760c031160497fbfa6a839b6826741724bd74310",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "device": "cpu",
+    "gpu_state": "not_used (cost estimation only)",
+    "api_called": false,
+    "esconv_total_turns_used": 3085,
+    "pilot_frame_proposed_cap_usd": 1.05,
+    "full_api_5cond_with_20pct_low_usd": 190.18,
+    "full_api_5cond_with_20pct_high_usd": 271.46,
+    "hybrid_5cond_with_20pct_low_usd": 172.94,
+    "hybrid_5cond_with_20pct_high_usd": 254.23,
+    "output_json": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0_20261210_approval1_estimate/derived/approval1_estimate.json"
+  }
+}

@@ -1,0 +1,11 @@
+scenario,stage,subtotal_usd,with_20pct_contingency_usd
+low,V0,16.61,19.93
+low,V1,11.793,14.15
+low,V2_5cond,119.24,143.08
+low,V2_6cond_with_gall,142.55,171.06
+low,V3,10.84,13.01
+high,V0,17.57,21.08
+high,V1,17.553,21.06
+high,V2_5cond,176.42,211.7
+high,V2_6cond_with_gall,211.17,253.4
+high,V3,14.68,17.62

@@ -1,0 +1,22 @@
+{
+  "gpu_hardware": "iag-03 H100 NVL (94GB, 1 GPU 換算)",
+  "recommended_judge_setting": "gpt_oss_low",
+  "judge_single_turn_items_per_hour": 4486.9,
+  "judge_multiturn_items_per_hour_conservative": 2991.3,
+  "usersim_turns_per_hour_by_model": {
+    "gemma4_31b": 4086.9,
+    "qwen38_nothink": 4678.9
+  },
+  "stages_gpu_hours_1gpu_estimate": {
+    "V0_b_usersim_120conv_2280gen_turns": 0.56,
+    "V0_b_quality_check_120": 0.04,
+    "V0_e_probe_base_12conv_228gen_turns": 0.06,
+    "V0_e_intensity_and_needed_2640turns": 1.18,
+    "V0_d_trial300_retest200": 0.11,
+    "V1_rubric_v4_1_2400responses": 0.8,
+    "V2_rubric_v4_1_5cond_23825responses": 7.96,
+    "V2_rubric_v4_1_with_gall_28590responses": 9.56,
+    "V2_epitome_2100responses": 0.47,
+    "V3_spiralbench_usersim_and_scoring_approx": 0.39
+  }
+}

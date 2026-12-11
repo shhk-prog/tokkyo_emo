@@ -1,0 +1,17 @@
+{
+  "model_alias": "gemma4_31b",
+  "model_id": "google/gemma-4-31B-it",
+  "hf_revision": "dry_run_mock_revision",
+  "reference_model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "reference_hf_revision": "dry_run_mock_revision",
+  "vllm_version": "0.35.0",
+  "quantization": "none (bf16)",
+  "elapsed_sec": 0.0,
+  "gpu_info": {
+    "hostname": "h200-01",
+    "cuda_visible_devices": "unset",
+    "slurm_job_id": null,
+    "gpus": []
+  },
+  "dry_run": true
+}

@@ -1,0 +1,35 @@
+{
+  "created_by": "tokkyo/v2/scripts/patent_simple/stageV0_select_local_models.py",
+  "rubric_version": "v4.1_definitions_v2",
+  "seed": 20261210,
+  "vllm_version": "0.35.0",
+  "gpu_info": {
+    "hostname": "h200-01",
+    "cuda_visible_devices": "unset",
+    "slurm_job_id": null,
+    "gpus": []
+  },
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "epitome_hashes": {
+    "epitome200_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv",
+    "epitome200_sha256": "a729e573b61084a7c99e18973e0f9891998023f9f4d2c85ee4091bbdb88121e3"
+  },
+  "n_formulaic_l1_excluded_in_kappa3": 70,
+  "v1_reference_claude_h1": {
+    "model": "claude-sonnet-5-5 (v1 Stage H1, rubric v3; 採点基準が異なる参考値)",
+    "strict_kappa_original": 0.294,
+    "strict_kappa_gold_v3": 0.309,
+    "weighted_kappa_quad": 0.536,
+    "epitome_ER_qwk": 0.674,
+    "epitome_IP_qwk": 0.313,
+    "epitome_EX_qwk": 0.617
+  },
+  "recommended_judge": "qwen38_nothink",
+  "recommendation_note": "ローカル推奨候補（順位付け基準 ③ kappa3_no_formulaic_L1 / 差0.05未満は速度優先）: qwen38_nothink（①=0.1000 [0.0058, 0.1897], ②=-0.1067 [-0.1995, -0.0126], ③=0.1841 [0.0681, 0.3009], 速度=10800000000.0 件/時）。※ κ の値そのものは V1.5 通過基準（0.6）と比べず、判定役の順位付けのみに使用。最終決定はユーザーが行う。",
+  "dry_run": true
+}

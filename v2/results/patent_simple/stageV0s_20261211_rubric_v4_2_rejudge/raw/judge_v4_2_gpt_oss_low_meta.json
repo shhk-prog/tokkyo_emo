@@ -1,0 +1,44 @@
+{
+  "setting": "gpt_oss_low",
+  "rubric_version": "v4_2_definitions_v2",
+  "rubric_v4_2_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_judge_rubric_v4_2_definitions_v2.md",
+  "rubric_v4_2_sha256": "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e",
+  "self_needed_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0s_20261210_local_selection/raw/needed_gpt_oss_low_205.jsonl",
+  "self_needed_sha256": "a9cb9d2728eca2371eb4b45d5a70d2bec72502658b3c5e99f78dce81c623ae12",
+  "model_id": "openai/gpt-oss-120b",
+  "hf_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "vllm_version": "0.35.0",
+  "dtype": "auto",
+  "quantization": "mxfp4_native",
+  "batch_size": 128,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.9,
+  "chat_template_kwargs_requested": {
+    "reasoning_effort": "low"
+  },
+  "chat_template_kwargs_effective": {
+    "reasoning_effort": "low"
+  },
+  "gold_hashes": {
+    "gold_v3_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/docs/人手アノテーション/sae_human_300_gold_v3.csv",
+    "gold_v3_sha256": "51e0bfd11b603f96ec83fc81829ce034702687d844fb4c43514367fe573c9383",
+    "key_csv_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv",
+    "key_csv_sha256": "19af93a5a26b9f7e1c8f923aa844949956613a1535403d3aeccffebf853268d2"
+  },
+  "elapsed_sec": 388.57,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131823",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 91.19
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-10T18:07:29.376492+00:00"
+}

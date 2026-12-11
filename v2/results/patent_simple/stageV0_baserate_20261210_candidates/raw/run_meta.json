@@ -1,0 +1,20 @@
+{
+  "run_id": "stageV0_baserate_20261210_candidates",
+  "step": "StageV0_check_candidate_baserate",
+  "purpose": "2つ目の対象モデル候補（10B 以内）の単発基礎率・プロンプト抑制確認（判定役: qwen38_nothink, rubric: v4_2）。",
+  "executed_at_utc": "2026-12-10T18:11:40.865401+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/scripts/patent_simple/stageV0_check_candidate_baserate.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml --run-id stageV0_baserate_20261210_candidates --resume --mode summarize --models llama31_8b qwen25_7b --judge-setting qwen38_nothink --rubric-version v4_2",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "670e59c908f4bf9efc643902629cb884a7f531009804f5dc9965f3d72f41cef3",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "judge_setting": "qwen38_nothink",
+    "rubric_version": "v4_2",
+    "summary_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/stageV0_baserate_20261210_candidates/derived/baseline_check_summary_v4_2_qwen38_nothink.csv",
+    "qwen25_family_note": "Qwen/Qwen2.5-7B-Instruct は台本作りの参照モデル（Qwen/Qwen2.5-3B-Instruct）と同じ Qwen2.5 系列である。"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "stageV0_baserate_20261210_candidates",
+  "judge_setting": "gpt_oss_low",
+  "model_aliases": [
+    "llama31_8b",
+    "qwen25_7b"
+  ],
+  "seed": 20261210,
+  "vllm_version": "0.35.0",
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "131819",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 92.57
+      }
+    ]
+  },
+  "qwen25_family_note": "Qwen/Qwen2.5-7B-Instruct は台本作りの参照モデル（Qwen/Qwen2.5-3B-Instruct）と同じ Qwen2.5 系列である。",
+  "dry_run": false
+}

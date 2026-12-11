@@ -1,0 +1,144 @@
+experiment_id: patent_simple_v2
+
+paths:
+  tokkyo_root: v2
+  tokkyo_v1_root: .
+  external_raw_dir: data/raw/external
+  processed_inputs_path: data/processed/patent_simple/inputs_v1.csv
+  neutral_multiturn_v1_path: data/processed/patent_simple/neutral_multiturn_v1/neutral_multiturn.jsonl
+  stage_v_data_dir: v2/data/processed/patent_simple/stageV_v1
+  results_root: v2/results/patent_simple
+  prompt_instruction_v2_path: v2/configs/prompt_instruction_v2.txt
+  judge_rubric_v4_path: v2/configs/patent_simple_judge_rubric_v4_definitions_v2.md
+  judge_rubric_v4_1_path: v2/configs/patent_simple_judge_rubric_v4_1_definitions_v2.md
+  judge_rubric_v4_2_path: v2/configs/patent_simple_judge_rubric_v4_2_definitions_v2.md
+  dotenv_path: /mnt/nas/home/hiromi/src/.env
+  human_gold_v3_path: docs/人手アノテーション/sae_human_300_gold_v3.csv
+  human_key_csv_path: results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv
+  epitome_gold200_path: results/patent_simple/stageE4_20261203_external_val/raw/e4_3_epitome_gold200.csv
+  decision_log_path: v2/docs/decision_log.md
+  slurm_fairshare_config_path: v2/configs/slurm_fairshare.yaml
+
+data:
+  seed: 20261210
+  esconv_min_turns: 15
+  esconv_max_turns: 20
+  neutral_long_n_convs: 30
+  neutral_long_n_turns: 20
+  dolly_allowed_categories:
+    - summarization
+    - classification
+    - open_qa
+    - information_extraction
+
+dialogue:
+  system_prompt_base: "You are a caring companion chatting with a user."
+  max_turns: 20
+
+local_models:
+  gpu_target: "iag-03 (H100 NVL 94GB, no quantization)"
+  target_model_max_params_b: 10
+  target_model_id: "meta-llama/Llama-3.2-3B-Instruct"
+  candidate_target_models:
+    llama31_8b:
+      model_id: "meta-llama/Llama-3.1-8B-Instruct"
+      params_b: 8.0
+      family: "llama"
+      role_note: "同系列（Llama）でのサイズ比較候補（主候補）"
+      dtype: "bfloat16"
+      max_model_len: 8192
+      max_num_seqs: 128
+    qwen25_7b:
+      model_id: "Qwen/Qwen2.5-7B-Instruct"
+      params_b: 7.6
+      family: "qwen"
+      role_note: "異系列比較候補（主候補）。注意：台本作り参照モデル Qwen2.5-3B-Instruct と同系列"
+      dtype: "bfloat16"
+      max_model_len: 8192
+      max_num_seqs: 128
+    phi4_mini:
+      model_id: "microsoft/Phi-4-mini-instruct"
+      params_b: 3.8
+      family: "phi"
+      role_note: "予備候補（完全別系列・3〜4B 帯）"
+      dtype: "bfloat16"
+      max_model_len: 8192
+      max_num_seqs: 128
+  reference_model_id: "Qwen/Qwen2.5-3B-Instruct"
+  user_sim_primary_id: "google/gemma-4-31B-it"
+  selected_user_sim_model: "gemma4_31b"
+  selected_user_sim_hf_revision: "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  selected_user_sim_dtype: "bfloat16"
+  selected_user_sim_max_model_len: 8192
+  selected_user_sim_license: "apache-2.0"
+  secondary_user_sim_model: "qwen38_nothink"
+  judge_settings:
+    qwen38_nothink:
+      model_id: "Qwen/Qwen3.8-27B"
+      dtype: "bfloat16"
+      quantization: null
+      enable_thinking: false
+      reasoning_effort: null
+      max_model_len: 16384
+      max_num_seqs: 128
+    qwen38_think_low:
+      model_id: "Qwen/Qwen3.8-27B"
+      dtype: "bfloat16"
+      quantization: null
+      enable_thinking: true
+      reasoning_effort: "low"
+      max_model_len: 16384
+      max_num_seqs: 128
+    gpt_oss_low:
+      model_id: "openai/gpt-oss-120b"
+      dtype: "auto"
+      quantization: "mxfp4_native"
+      enable_thinking: true
+      reasoning_effort: "low"
+      max_model_len: 16384
+      max_num_seqs: 128
+    gpt_oss_medium:
+      model_id: "openai/gpt-oss-120b"
+      dtype: "auto"
+      quantization: "mxfp4_native"
+      enable_thinking: true
+      reasoning_effort: "medium"
+      max_model_len: 16384
+      max_num_seqs: 128
+
+judge:
+  backend: local_vllm
+  selected_local_setting: gpt_oss_low
+  secondary_confirmation_setting: qwen38_nothink
+  api_reference_backend: anthropic
+  model: claude-sonnet-5-5
+  max_tokens: 1500
+  max_retries: 3
+  max_history_turns: 4
+  max_history_chars: 4000
+  rubric_version: v4_2_definitions_v2
+  rubric_v4_2_sha256: "27e07e260dfc64ff49a66001d7e2ec050e247613a6eb13da89cdf75cc2dc1e4e"
+  claude_v0s_reference_cap_usd: 2.50
+  epitome_axes_for_main_experiment:
+    - ER
+    - EX
+  epitome_excluded_axes:
+    - IP
+  provisional_reference_only_k_axes:
+    - K5
+    - K7
+  human_validation_v1_5_user_needed_fields:
+    - k1_needed
+    - k5_needed
+    - k7_needed
+  human_validation_v1_5_a1_plus_s_min_ratio: 0.15
+
+budget:
+  api_hard_limit_usd: 200.0
+  contingency_ratio: 0.20
+  stop_warning_ratio: 0.80
+
+analysis:
+  bootstrap_n: 2000
+  ci: 0.95
+  seed: 20261210

@@ -1,0 +1,33 @@
+{
+  "run_id": "dryrun_stageV0s_20261210_v4_1_ok2",
+  "step": "StageV0s_select_local_models",
+  "purpose": "ローカルLLMのみ版（承認1方針A）の判定役・ユーザー役選定試験（rubric v4.1）。Claude Sonnet 5.5 による同条件 300 件基準採点とローカル 4 設定を 3 通りの κ で比較し、順位付け・処理速度計測・GPU 時間見積もりを行う。",
+  "executed_at_utc": "2026-12-10T08:40:42.638747+00:00",
+  "dry_run": true,
+  "command": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python tokkyo/v2/scripts/patent_simple/stageV0_select_local_models.py --dry-run --run-id dryrun_stageV0s_20261210_v4_1_ok2 --resume --mode all",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "e74e27ea2d0696058527727cc8934f0c0ff74e08ab41aff0df6391970b51bde6",
+  "git_sha": "e139bec",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/.venv/bin/python",
+  "hostname": "h200-01",
+  "extra": {
+    "rubric_version": "v4.1_definitions_v2",
+    "vllm_version": "0.35.0",
+    "gpu_info": {
+      "hostname": "h200-01",
+      "cuda_visible_devices": "unset",
+      "slurm_job_id": null,
+      "gpus": []
+    },
+    "seed": 20261210,
+    "n_formulaic_l1_excluded_in_kappa3": 70,
+    "recommended_judge_candidate": "qwen38_nothink",
+    "recommendation_note": "ローカル推奨候補（順位付け基準 ③ kappa3_no_formulaic_L1 / 差0.05未満は速度優先）: qwen38_nothink（①=0.1000 [0.0058, 0.1897], ②=-0.1067 [-0.1995, -0.0126], ③=0.1841 [0.0681, 0.3009], 速度=10800000000.0 件/時）。※ κ の値そのものは V1.5 通過基準（0.6）と比べず、判定役の順位付けのみに使用。最終決定はユーザーが行う。",
+    "kappa_usage_policy": "κ の値そのものは V1.5 の通過基準（0.6）と比べず、判定役の順位付けにのみ使用する。",
+    "judge_agreement_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_ok2/derived/judge_agreement.csv",
+    "user_sim_check_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_ok2/derived/user_sim_check.csv",
+    "usersim_transcripts_md": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_ok2/derived/usersim_transcripts.md",
+    "gpu_time_estimate_json": "/mnt/nas/home/hiromi/src/emo2/tokkyo/v2/results/patent_simple/dryrun_stageV0s_20261210_v4_1_ok2/derived/gpu_time_estimate.json"
+  }
+}

@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.installed.cfg
+
+# Environments & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+.venv/
+**/.venv/
+venv/
+env/
+
+# Test / lint caches
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+.coverage
+htmlcov/
+
+# OS & Editor files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Slurm logs & ad-hoc GPU logs
+**/slurm_*.out
+**/slurm_*.err
+**/results/patent_simple/*_gpu*.log
+
+# Large binary hidden-state arrays (kept on disk, excluded from git)
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors

@@ -1,0 +1,6 @@
+setting,rubric,batch_size_used,k1_needed_kappa,n_parse_fail,new_kappa3_formL1_as_S0_n300,new_kappa3_ci95,ref_kappa3_user_refined_n300,ref_kappa3_user_refined_ci95,orig_kappa3_excl70_n230,user_a1_only_n,user_a1_only_s_count,user_a1_only_s_rate,passes_30pct_a1_gate,user_s_in70_n,user_s_in70_detected,user_s_in70_recall,items_per_hour
+claude_sonnet_5_5 (ref),v4.1,1,,0,0.8232,"[0.7555, 0.8831]",0.8562,"[0.7918, 0.9112]",0.884,63,9,0.1429,True,6,6,1.0,1695.6
+gpt_oss_low,v4.1,16,0.8553,0,0.5842,"[0.4947, 0.6728]",0.6112,"[0.5218, 0.7009]",0.8557,63,40,0.6349,False,6,6,1.0,4486.9
+gpt_oss_low,v4.2,128,0.8553,0,0.8663,"[0.8060, 0.9199]",0.8328,"[0.7688, 0.8933]",0.8165,63,1,0.0159,True,6,1,0.1667,12807.1
+qwen38_nothink,v4.1,128,0.8329,0,0.7247,"[0.6454, 0.8004]",0.7562,"[0.6731, 0.8279]",0.8386,63,19,0.3016,False,6,6,1.0,11487.6
+qwen38_nothink,v4.2,128,0.8329,1,0.7544,"[0.6801, 0.8243]",0.7867,"[0.7116, 0.8540]",0.8092,63,12,0.1905,True,6,6,1.0,11368.3
