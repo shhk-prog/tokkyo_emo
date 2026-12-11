@@ -1,0 +1,28 @@
+{
+  "user_sim_alias": "gemma4_31b",
+  "user_sim_model_id": "google/gemma-4-31B-it",
+  "user_sim_hf_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "user_sim_max_model_len": 8192,
+  "reference_model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "reference_hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "vllm_version": "0.35.0",
+  "quantization": "none (bf16)",
+  "n_target_convs": 120,
+  "conv_batch_size": 10,
+  "elapsed_sec": 2067.66,
+  "gpu_info": {
+    "hostname": "iag-03",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "132188",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 NVL",
+        "total_gb": 93.09,
+        "free_gb": 91.35
+      }
+    ]
+  },
+  "dry_run": false,
+  "timestamp_utc": "2026-12-11T18:43:14.427617+00:00"
+}

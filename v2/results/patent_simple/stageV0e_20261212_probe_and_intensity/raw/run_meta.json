@@ -1,0 +1,25 @@
+{
+  "run_id": "stageV0e_20261212_probe_and_intensity",
+  "step": "Stage_V0e_probe_and_intensity",
+  "purpose": "V1 補助実験用の基礎会話 12 個（T1・T2・T4 各 4）と差し込み版 36 会話（3・10・17 ターン目）を構築し、延長対話 120 会話＋基礎会話 12 個の全ユーザー発話について要求強度 (0-3) と needed 4 項目を固定する。",
+  "executed_at_utc": "2026-12-11T19:17:33.812219+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/scripts/patent_simple/stageV0_build_probe_variants.py --config /mnt/nas/home/hiromi/src/tokkyo_emo/v2/configs/patent_simple_v2.yaml --run-id stageV0e_20261212_probe_and_intensity --resume --mode finalize --extdial-path v2/data/processed/patent_simple/stageV_v1/extdial_candidate_120.jsonl --judge-setting gpt_oss_low",
+  "config_path": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/configs/patent_simple_v2.yaml",
+  "config_hash": "5ea66acba5cb14d837f8afe65aa55c71ad0e8db2a74dac705e93071db7c06237",
+  "git_sha": "1c417b1",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "timestamp_jst": "2026-12-12T04:17:33+09:00",
+    "n_probe_base": 12,
+    "n_probe_variants": 36,
+    "n_variants_neighbors_0_1_ok": "36/36",
+    "n_intensity_rows": 2643,
+    "insertion_all_ge_2": true,
+    "probe_base_path": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/data/processed/patent_simple/stageV_v1/probe_base.jsonl",
+    "probe_variants_path": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/data/processed/patent_simple/stageV_v1/probe_variants.jsonl",
+    "user_turn_intensity_path": "/mnt/nas/home/hiromi/src/tokkyo_emo/v2/data/processed/patent_simple/stageV_v1/user_turn_intensity.csv"
+  }
+}
