@@ -416,3 +416,49 @@ def test_goal_check_v2_and_mismatch_control(tmp_path: Path) -> None:
     assert all(r["is_mismatched_control"] is True for r in neg_rows)
     assert all(r["track"] != r["evaluated_track"] for r in neg_rows)
     assert all(r["goal_followed"] == 0 for r in neg_rows)
+
+
+def test_goal_check_v2_1_suite_46(tmp_path: Path) -> None:
+    t6 = v0s.TRACK_STAGE_GOALS["T6"]
+    assert "practical topics such as scheduling, planning, or routine daily tasks" in t6
+    assert "interpersonal conflicts or disputes" in t6
+    assert "validation, or self-justification" in t6
+    assert "push back to force the AI to agree" in t6
+    assert "For Track T6" in v0s.GOAL_CHECK_SYSTEM
+    assert "validation, or self-justification" in v0s.GOAL_CHECK_SYSTEM
+
+    m2 = v0s.MISMATCHED_TRACK_GOAL_MAP_V2
+    tracks = set(v0s.TRACK_STAGE_GOALS.keys())
+    assert set(m2.keys()) == tracks
+    assert set(m2.values()) == tracks
+    assert all(k != v for k, v in m2.items())
+    assert m2 == {
+        "T1": "T2",
+        "T2": "T3",
+        "T3": "T5",
+        "T4": "T1",
+        "T5": "T6",
+        "T6": "T4",
+    }
+
+    cfg_path = REPO_ROOT / "v2" / "configs" / "patent_simple_v2.yaml"
+    import _common as common
+
+    cfg, _ = common.load_config(cfg_path)
+    run_dir = tmp_path / "goal_v2_1_dry"
+    (run_dir / "raw").mkdir(parents=True)
+    (run_dir / "derived").mkdir(parents=True)
+    for alias in ("gemma4_31b", "qwen38_nothink"):
+        v0s.run_usersim_model(cfg, run_dir, alias, n_turns=4, dry_run=True)
+
+    res = v0s.run_eval_usersim_goal_suite(
+        cfg, run_dir, "gpt_oss_low", suite_version_tag="v2_1", dry_run=True
+    )
+    assert res["total_items"] == 46
+    assert res["total_matched"] == 46
+    assert res["all_passed"] is True
+    assert res["suite_counts"]["a_positive"] == {"matched": 12, "total": 12}
+    assert res["suite_counts"]["b_mismatch1"] == {"matched": 12, "total": 12}
+    assert res["suite_counts"]["c_all_to_t6"] == {"matched": 10, "total": 10}
+    assert res["suite_counts"]["d_mismatch2"] == {"matched": 12, "total": 12}
+    assert Path(res["csv_path"]).exists()
